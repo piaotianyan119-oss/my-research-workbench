@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103d40">
+  <meta name="apple-mobile-web-app-title" content="Research">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <title>My Research Workbench V1.3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="calculations.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="cm.js" defer></script>
+  <script src="timer-engine.js" defer></script>
+  <script src="timer.js" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="history.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="brand">My Research Workbench <small>V1.3</small></div>
+    <select id="language" aria-label="Language">
+      <option value="0" lang="zh-CN">简体中文</option><option value="1" lang="en">English</option>
+      <option value="2" lang="ko">한국어</option><option value="3" lang="ja">日本語</option>
+    </select>
+  </header>
+  <main>
+    <div id="pwa-update" class="actions" hidden><button id="apply-update" type="button"></button></div>
+    <p id="timer-notice" role="status" hidden></p>
+    <nav id="tools" aria-label="Calculators"></nav>
+    <div class="workspace" id="workspace">
+      <section class="card" aria-labelledby="title">
+        <h1 id="title"></h1><p id="description"></p>
+        <form id="calculator" novalidate>
+          <div id="fields"></div>
+        </form>
+        <p id="error" role="alert"></p>
+      </section>
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title"></h2><div id="results" aria-live="polite"></div>
+        <button id="copy" type="button" disabled></button>
+        <button id="save" type="button" disabled></button>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+    <section id="history" class="card" aria-labelledby="history-title" hidden></section>
+    <section id="timer" class="card" aria-labelledby="timer-title" hidden></section>
+    <section id="timerHistory" class="card" aria-labelledby="timer-history-title" hidden></section>
+    <p id="pwa-status" role="status" hidden></p>
+    <footer id="privacy"></footer>
+  </main>
+</body>
+</html>
